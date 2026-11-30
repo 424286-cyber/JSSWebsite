@@ -12,6 +12,31 @@ $Avatar_Image = "";
 if ($Avatar) {
     $Avatar_Image = "https://cdn.discordapp.com/avatars/$User_Id/$Avatar.jpg";
 }
+
+// List of all user's servers
+$Guilds = $_SESSION["User_Data"]["Guilds"] ?? Array();
+
+// List of user's servers they have permissions in
+$GuildList = [];
+foreach ($Guilds as $Key => $GuildData) {
+    $UserPermissions = (int) ($GuildData["permissions"] ?? 0);
+    // 0x8 is Admin, 0x20 is Manager
+    $HasCorrectPermissions = ($UserPermissions & 0x8) === 0x8 || ($UserPermissions & 0x20) === 0x20;
+
+    if (!empty($GuildData["owner"])) {
+        $GuildData["RoleLevel"] = "Owner";
+        $GuildList[] = $GuildData;
+    } elseif ($HasCorrectPermissions) {
+        // Gotta love ternary operators, useful for in-line if statements
+        $GuildData["RoleLevel"] = (($UserPermissions & 0x8) === 0x8) ? "Admin" : "Manager";
+        $GuildList[] = $GuildData;
+    }
+};
+
+$ServerImage = "";
+if ($GuildList[$_SESSION["Current_Server"]] != null) {
+    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildList[$_SESSION["Current_Server"]]['id']}/{$GuildList[$_SESSION["Current_Server"]]['icon']}.jpg?size=128";
+}
 ?>
 
 <!DOCTYPE html>
@@ -33,8 +58,39 @@ if ($Avatar) {
         
         <div class="MainContent">
             <aside class="Sidebar">
-                <div class="Sidebar-Header">
-                    <h2 class="Sidebar-Title">WAPUR</h2>
+                <div>
+                    <div class="Sidebar-Header">
+                        <h2 class="Sidebar-Title">WAPUR</h2>
+                    </div>
+
+                    <div class="ServerDropdown">
+                        <button class="ServerDropdown-Current">
+                            <img class="Avatar-Frame" src="<?php echo $ServerImage ?>"></img>
+                            <div>
+                                <strong><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Current_Server"]]["name"];} else {echo "No server";} ?></strong>
+                                <small><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Current_Server"]]["RoleLevel"];} else {echo "No Rank";} ?></small>
+                            </div>
+                        </button>
+                        <div class="ServerDropdown-List">
+                            <?php
+                                foreach ($GuildList as $Key => $GuildData) {
+                                    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildData['id']}/{$GuildData['icon']}.jpg?size=128";
+                                    $ServerName = $GuildData["name"];
+                                    $UserRank = $GuildData["RoleLevel"];
+
+                                    echo 
+                                    "<button class='ServerChangeButton' id=$Key>
+                                        <img class='Avatar-Frame' src='$ServerImage'></img>
+                                        <div>
+                                            <strong>$ServerName</strong>
+                                            <small>$UserRank</small>
+                                        </div>
+                                    
+                                    </button>";
+                                };
+                            ?>
+                        </div>
+                    </div>
                 </div>
 
                 <nav class="Sidebar-Navigation" aria-label="Sidebar menu">

@@ -49,12 +49,35 @@ $CurlResult = json_decode($CurlResult, true);
 
 session_start();
 
+$_SESSION["Current_Server"] = 0;
 $_SESSION["Logged_In"] = true;
 $_SESSION["User_Data"] = [
     "Name" => $CurlResult["username"],
     "User_Id" => $CurlResult["id"],
-    "Avatar" => $CurlResult["avatar"]
+    "Avatar" => $CurlResult["avatar"],
+    "Guilds" => getUsersGuilds($AccessToken)
 ];
 
-header("Location: ../Profile.php")
+header("Location: ../Profile.php");
+
+
+
+function getUsersGuilds($Access_Token) {
+    $discord_api_url = "https://discordapp.com/api";
+    $header = array("Authorization: Bearer $Access_Token", "Content-Type: application/x-www-form-urlencoded");
+
+    $Curl = curl_init();
+
+    curl_setopt($Curl, CURLOPT_HTTPHEADER,$header);
+    curl_setopt($Curl,CURLOPT_URL, $discord_api_url.'/users/@me/guilds');
+    curl_setopt($Curl,CURLOPT_POST, false);
+    curl_setopt($Curl,CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($Curl, CURLOPT_SSL_VERIFYHOST, 0);
+    curl_setopt($Curl, CURLOPT_SSL_VERIFYPEER, 0);
+
+    $Result = curl_exec($Curl);
+    $Result = json_decode($Result,true);
+
+    return $Result;
+}
 ?>

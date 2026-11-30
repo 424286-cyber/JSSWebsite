@@ -7,6 +7,10 @@
   height: 92vh;
 }
 
+p {
+  color: #edf1f5;
+}
+
 
 /* Sidebar information */
 .Sidebar {
@@ -28,7 +32,6 @@
     gap: 0px;
     margin-bottom: 16px;
     padding: 8px 6px 12px;
-    border-bottom: 1px solid #2d3237;
 }
 
 .Sidebar-Title {
@@ -73,6 +76,9 @@
 .User-Profile-Card {
   display: flex;
   align-items: center;
+
+  width: 100%;
+
   gap: 12px;
   padding: 10px 12px;
   background: #181b1d;
@@ -95,10 +101,53 @@
 .User-Profile-Card strong,
 .User-Profile-Card small {
   display: block;
-   color: #a4adb7;
+  color: #a4adb7;
 }
 
+.ServerDropdown {
+  position: relative;
+  background-color: transparent;
+  border: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #2d3237;
+  text-decoration: none;
+}
 
+.ServerDropdown strong,
+.ServerDropdown small {
+  display: block;
+  color: #a4adb7;
+}
+
+.ServerChangeButton,
+.ServerDropdown-Current {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  width: 100%;
+
+  gap: 12px;
+  padding: 10px 12px;
+  background: #181b1d;
+  border: 1px solid #2d3237;
+  border-radius: 12px;
+}
+
+.ServerDropdown-Current div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ServerDropdown-List {
+  display: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.ServerDropdown:hover .ServerDropdown-List {
+  display: block;
+}
 
 
 /* The page content information */
