@@ -49,7 +49,7 @@ $CurlResult = json_decode($CurlResult, true);
 
 session_start();
 
-$_SESSION["Current_Server"] = 0;
+$_SESSION["Bot_Settings"] = [0, "None"];
 $_SESSION["Logged_In"] = true;
 $_SESSION["User_Data"] = [
     "Name" => $CurlResult["username"],

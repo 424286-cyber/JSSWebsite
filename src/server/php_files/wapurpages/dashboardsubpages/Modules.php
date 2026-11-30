@@ -14,7 +14,7 @@
     <body>
         <div class="ModuleBlock-Active" id="None-1">
             <div class="PrimarySection">
-                <h2 class="ModuleName">Unknown Modules</h2>
+                <h2 class="ModuleName">Unknown Module</h2>
                 <button class="ToggleSwitch">
                     <div class="Background-Color"></div>
                     <div class="Switch-Visual"></div>
@@ -23,7 +23,7 @@
             <p class="SecondarySection">
                 The description for this module wasn't found
 
-                Please restart your browser or report this issue.
+                Please reload the page or report this issue.
             </p>
             <div class="TertiarySection">
                 <small class="Last updated">Unknown</small>
@@ -33,7 +33,7 @@
 
         <div class="ModuleBlock-Inactive" id="None">
             <div class="PrimarySection">
-                <h2 class="ModuleName">Unknown Modules</h2>
+                <h2 class="ModuleName">Unknown Module</h2>
                 <button class="ToggleSwitch">
                     <div class="Background-Color"></div>
                     <div class="Switch-Visual"></div>
@@ -42,7 +42,7 @@
             <p class="SecondarySection">
                 The description for this module wasn't found
 
-                Please restart your browser or report this issue.
+                Please reload the page or report this issue.
             </p>
             <div class="TertiarySection">
                 <small class="Last updated">Unknown</small>

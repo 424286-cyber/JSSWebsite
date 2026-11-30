@@ -35,7 +35,7 @@ foreach ($Guilds as $Key => $GuildData) {
 
 $ServerImage = "";
 if ($GuildList[$_SESSION["Current_Server"]] != null) {
-    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildList[$_SESSION["Current_Server"]]['id']}/{$GuildList[$_SESSION["Current_Server"]]['icon']}.jpg?size=128";
+    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildList[$_SESSION["Bot_Settings"][0]]['id']}/{$GuildList[$_SESSION["Current_Server"]]['icon']}.jpg?size=128";
 }
 ?>
 
@@ -67,8 +67,8 @@ if ($GuildList[$_SESSION["Current_Server"]] != null) {
                         <button class="ServerDropdown-Current">
                             <img class="Avatar-Frame" src="<?php echo $ServerImage ?>"></img>
                             <div>
-                                <strong><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Current_Server"]]["name"];} else {echo "No server";} ?></strong>
-                                <small><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Current_Server"]]["RoleLevel"];} else {echo "No Rank";} ?></small>
+                                <strong><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Bot_Settings"][0]]["name"];} else {echo "No server";} ?></strong>
+                                <small><?php if ($GuildList != []) {echo $GuildList[$_SESSION["Bot_Settings"][0]]["RoleLevel"];} else {echo "No Rank";} ?></small>
                             </div>
                         </button>
                         <div class="ServerDropdown-List">
