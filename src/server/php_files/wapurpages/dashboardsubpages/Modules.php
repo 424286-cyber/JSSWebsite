@@ -1,4 +1,31 @@
-<?php require_once("../../../libraries/DashboardElements.php") ?>
+<?php 
+require_once("../../../libraries/DashboardElements.php")
+require_once("../../../libraries/DatabaseConnection.php")
+
+session_start()
+
+// List of all user's servers
+$Guilds = $_SESSION["User_Data"]["Guilds"] ?? Array();
+
+// List of user's servers they have permissions in
+$GuildList = [];
+foreach ($Guilds as $Key => $GuildData) {
+    $UserPermissions = (int) ($GuildData["permissions"] ?? 0);
+    // 0x8 is Admin, 0x20 is Manager
+    $HasCorrectPermissions = ($UserPermissions & 0x8) === 0x8 || ($UserPermissions & 0x20) === 0x20;
+
+    if (!empty($GuildData["owner"])) {
+        $GuildData["RoleLevel"] = "Owner";
+        $GuildList[] = $GuildData;
+    } elseif ($HasCorrectPermissions) {
+        // Gotta love ternary operators, useful for in-line if statements
+        $GuildData["RoleLevel"] = (($UserPermissions & 0x8) === 0x8) ? "Admin" : "Manager";
+        $GuildList[] = $GuildData;
+    }
+};
+
+$DataTable = QueryDatabase($GuildList[$_SESSION["Bot_Settings"][0]]["id"], "SELECT * FROM serverdata")
+?>
 
 <!DOCTYPE html>
 
@@ -12,42 +39,11 @@
     </head>
 
     <body>
-        <div class="ModuleBlock-Active" id="None-1">
-            <div class="PrimarySection">
-                <h2 class="ModuleName">Unknown Module</h2>
-                <button class="ToggleSwitch">
-                    <div class="Background-Color"></div>
-                    <div class="Switch-Visual"></div>
-                </button>
-            </div>
-            <p class="SecondarySection">
-                The description for this module wasn't found
+        <?php 
 
-                Please reload the page or report this issue.
-            </p>
-            <div class="TertiarySection">
-                <small class="Last updated">Unknown</small>
-                <small class="Added Date">Unknown</small>
-            </div>
-        </div>
-
-        <div class="ModuleBlock-Inactive" id="None">
-            <div class="PrimarySection">
-                <h2 class="ModuleName">Unknown Module</h2>
-                <button class="ToggleSwitch">
-                    <div class="Background-Color"></div>
-                    <div class="Switch-Visual"></div>
-                </button>
-            </div>
-            <p class="SecondarySection">
-                The description for this module wasn't found
-
-                Please reload the page or report this issue.
-            </p>
-            <div class="TertiarySection">
-                <small class="Last updated">Unknown</small>
-                <small class="Added Date">Unknown</small>
-            </div>
-        </div>
+            foreach ($DataTable as $DataKey => $Data) {
+                CreateNewModuleBlock($DataKey, $Data[0], null);
+            }
+        ?>
     </body>
 </html>
