@@ -1,8 +1,8 @@
 <?php 
-require_once("../../../libraries/DashboardElements.php")
-require_once("../../../libraries/DatabaseConnection.php")
+require_once("../../../libraries/DashboardElements.php");
+require_once("../../../libraries/DatabaseConnection.php");
 
-session_start()
+session_start();
 
 // List of all user's servers
 $Guilds = $_SESSION["User_Data"]["Guilds"] ?? Array();
@@ -36,13 +36,16 @@ $DataTable = QueryDatabase($GuildList[$_SESSION["Bot_Settings"][0]]["id"], "SELE
         <link rel="stylesheet" href="../../../../public/stylesheets/allpages/Topbar.css">
         <link rel="stylesheet" href="../../../../public/stylesheets/allpages/Layout.css">
         <link rel="stylesheet" href="../../../../public/stylesheets/wapurstyles/WapurDashboard.css">
+        <link rel="stylesheet" href="../../../../public/stylesheets/wapurstyles/WapurModules.css">
     </head>
 
     <body>
         <?php 
 
             foreach ($DataTable as $DataKey => $Data) {
-                CreateNewModuleBlock($DataKey, $Data[0], null);
+                if ($DataKey != "generalBotData" and $DataKey != "miscBotData" and $DataKey != "shopData") {
+                    CreateNewModuleBlock($ModuleInformation[$DataKey][0], $Data[0], $ModuleInformation[$DataKey][1]);
+                }
             }
         ?>
     </body>

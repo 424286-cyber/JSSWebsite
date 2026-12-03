@@ -1,0 +1,28 @@
+body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.ModuleBlock-Active, .ModuleBlock-Inactive {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #1e1e1e;
+    padding: 20px;
+    margin: 10px;
+}
+
+.PrimarySection {
+    display: flex;
+    flex-direction: row;
+    border-bottom: black;
+    justify-content: space-between;
+}
+
+.TertiarySection {
+    display: flex;
+    flex-direction: row;
+    border-top: black;
+
+    justify-content: space-between;
+}

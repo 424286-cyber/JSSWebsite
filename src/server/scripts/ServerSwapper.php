@@ -7,7 +7,7 @@ $JsonSent = file_get_contents("php://input");
 $Data = json_decode($JsonSent, true);
 
 if ($_SESSION["User_Data"]["Guilds"][$Data["ServerIndex"]]) {
-    $_SESSION["Current_Server"] = $Data["ServerIndex"];
+    $_SESSION["Bot_Settings"][0] = $Data["ServerIndex"];
 
     echo json_encode([
         "Status" => "Success",
