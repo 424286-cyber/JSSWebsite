@@ -34,8 +34,8 @@ foreach ($Guilds as $Key => $GuildData) {
 };
 
 $ServerImage = "";
-if ($GuildList[$_SESSION["Current_Server"]] != null) {
-    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildList[$_SESSION["Bot_Settings"][0]]['id']}/{$GuildList[$_SESSION["Current_Server"]]['icon']}.jpg?size=128";
+if ($GuildList[$_SESSION["Bot_Settings"][0]] != null) {
+    $ServerImage = "https://cdn.discordapp.com/icons/{$GuildList[$_SESSION["Bot_Settings"][0]]['id']}/{$GuildList[$_SESSION["Bot_Settings"][0]]['icon']}.jpg?size=128";
 }
 ?>
 
